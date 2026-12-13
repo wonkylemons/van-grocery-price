@@ -28,4 +28,14 @@ const rows = await page.$$eval('[data-testid="product-title"]', titles => titles
 }));
 if (!rows.length) console.log('No products found (title selector missed or page blocked). Title:', await page.title());
 for (const r of rows.slice(0, 10)) console.log(JSON.stringify(r));
+// Diagnostics: show every labelled element inside the first two product tiles,
+// and any text on the page that names the store prices are taken from.
+const diag = await page.$$eval('[data-testid="product-title"]', titles => titles.slice(2, 4).map(t => {
+  let tile = t; for (let i = 0; i < 8 && tile.parentElement; i++) { tile = tile.parentElement; if (tile.querySelector('[data-testid*="price"]')) break; }
+  return [...tile.querySelectorAll('[data-testid]')].map(e => `${e.dataset.testid} = ${e.textContent.trim().slice(0, 80)}`);
+}));
+console.log('--- tile diagnostics ---'); for (const d of diag) console.log(d.join('\n'), '\n');
+const storeText = await page.$$eval('header *, [data-testid*="store"], [data-testid*="location"], [data-testid*="fulfil"]',
+  els => [...new Set(els.filter(e => e.children.length === 0 && /store|pickup|location|deliver/i.test(e.textContent)).map(e => `${e.dataset?.testid || e.tagName}: ${e.textContent.trim().slice(0, 100)}`))].slice(0, 15));
+console.log('--- store text ---\n' + storeText.join('\n'));
 await browser.close();
