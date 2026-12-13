@@ -1,0 +1,19 @@
+name: Read a site's robots.txt
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Site origin, e.g. https://www.walmart.ca
+        required: true
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          curl -sS -A "VancouverGroceryCompare/0.1 (hobby price-comparison project)" --max-time 30 \
+            -w "\n[HTTP %{http_code}]\n" "${SITE}/robots.txt"
+        env:
+          SITE: ${{ inputs.site }}
