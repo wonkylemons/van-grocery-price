@@ -2,6 +2,14 @@
   "name": "vancouver-grocery-compare",
   "private": true,
   "type": "module",
-  "scripts": { "feasibility": "node step0/feasibility.mjs" },
-  "dependencies": { "playwright": "1.63.0" }
+  "scripts": {
+    "feasibility": "node step0/feasibility.mjs",
+    "build": "node tools/build-bookmarklet.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  },
+  "devDependencies": {
+    "terser": "^5"
+  }
 }

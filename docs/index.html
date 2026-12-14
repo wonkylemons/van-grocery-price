@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#ffffff">
+<title>Vancouver Grocery Compare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Grocery Compare <span class="sub">Vancouver</span></h1>
+
+  <div id="banner" class="card banner" hidden></div>
+
+  <form id="searchForm" class="card search">
+    <label for="q">What are you looking for?</label>
+    <div class="row">
+      <input id="q" name="q" type="search" placeholder="e.g. Cheez-It, oat milk, eggs" autocomplete="off" required>
+      <button type="submit" class="btn primary">Compare</button>
+    </div>
+  </form>
+
+  <section id="active"></section>
+  <section id="results"></section>
+
+  <section class="card" id="recentCard" hidden>
+    <h2>Recent searches</h2>
+    <div id="recent" class="chips"></div>
+  </section>
+
+  <details class="card setup" id="setup">
+    <summary>⭐ Set up the “Grab prices” bookmark (once)</summary>
+    <p>The bookmark reads the prices on a store page <b>you</b> are looking at and brings them back here. It never contacts a store by itself.</p>
+    <button type="button" class="btn primary" id="copyBm">Copy bookmark code</button>
+    <span id="copied" class="muted"></span>
+    <h3>iPhone (Safari)</h3>
+    <ol>
+      <li>Tap the Share button on this page → <b>Add Bookmark</b>. Name it <b>grab</b> → Save.</li>
+      <li>Open Bookmarks → Edit → tap <b>grab</b>. Delete the address and paste the copied code → Done.</li>
+      <li>To use it: on a store page, open Bookmarks and tap <b>grab</b>.</li>
+    </ol>
+    <h3>Android (Chrome)</h3>
+    <ol>
+      <li>Tap ⋮ → ☆ to bookmark this page. Tap <b>Edit</b>, name it <b>grab</b>, paste the copied code as the URL → back.</li>
+      <li>To use it: on a store page, tap the address bar, type <b>grab</b>, and tap the bookmark suggestion (the one showing the code).</li>
+    </ol>
+    <p class="muted">First time on each store site, pick your usual store there (e.g. near V5K) so you see local prices.</p>
+  </details>
+
+  <details class="card setup">
+    <summary>Settings</summary>
+    <label class="check"><input type="checkbox" id="autoNext" checked> After grabbing, go to the next store automatically</label>
+    <p class="muted">Stores to include:</p>
+    <div id="storeToggles"></div>
+    <button type="button" class="btn ghost" id="clearAll">Clear all saved prices</button>
+  </details>
+
+  <p class="foot muted">Prices are read from store pages you open. Per-100 g prices are worked out from the package size. Saved only in this browser.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
