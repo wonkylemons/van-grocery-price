@@ -12,19 +12,21 @@ page.on('response', async r => { if (/voila\.ca\/api\/.*(region|delivery|destina
 const region = () => page.evaluate(() => [...new Set([...document.documentElement.innerHTML.matchAll(/"regionName"\s*:\s*"[^"]*"|"retailerRegionId"\s*:\s*"[^"]*"/g)].map(m => m[0]))].join(' | '));
 await page.goto('https://voila.ca/', { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForTimeout(5000);
-await page.locator('#onetrust-accept-btn-handler').click({ timeout: 3000 }).catch(() => {});
+await page.locator('#onetrust-accept-btn-handler').click({ timeout: 8000 }).catch(() => console.log('no cookie button'));
+await page.waitForTimeout(1500);
 await page.locator('[data-test="delivery-destination-selector-button"]').click();
 await page.waitForTimeout(3000);
-const dialog = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] input, [role="dialog"] button, [role="dialog"] h1, [role="dialog"] h2, [role="dialog"] p')].slice(0, 20).map(e => `${e.tagName} test=${e.dataset.test || ''} ph=${e.getAttribute('placeholder') || ''} :: ${(e.textContent || '').trim().slice(0, 80)}`));
+const dialog = await page.evaluate(() => [...document.querySelectorAll('input, button, h1, h2, h3, p, label')].filter(e => e.offsetParent && !e.closest('#onetrust-consent-sdk') && !e.closest('header')).slice(0, 20).map(e => `${e.tagName} test=${e.dataset.test || ''} ph=${e.getAttribute('placeholder') || ''} :: ${(e.textContent || '').trim().slice(0, 80)}`));
 dialog.forEach(d => console.log('dialog: ' + d));
-const input = page.locator('[role="dialog"] input').first();
+const input = page.locator('input:not([type=checkbox]):not([type=radio]):not([type=hidden]):visible').filter({ hasNot: page.locator('#onetrust-consent-sdk') }).last();
+console.log('input: ' + (await input.count() ? await input.evaluate(e => e.outerHTML.slice(0, 200)) : 'none'));
 if (await input.count()) {
   await input.fill('V5K 1A1');
   await page.waitForTimeout(1500);
-  const submit = page.locator('[role="dialog"] button').filter({ hasText: /check|continue|confirm|submit|save|go|find|search/i }).first();
+  const submit = page.locator('button:visible').filter({ hasText: /check|continue|confirm|submit|save|go|find|search/i }).first();
   if (await submit.count()) await submit.click(); else await input.press('Enter');
   await page.waitForTimeout(8000);
-  const after = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] *')].filter(e => !e.children.length).map(e => e.textContent.trim()).filter(t => t && t.length < 160).slice(0, 15));
+  const after = await page.evaluate(() => [...document.querySelectorAll('p, h1, h2, h3, span, label, li')].filter(e => e.offsetParent && !e.children.length && !e.closest('#onetrust-consent-sdk')).map(e => e.textContent.trim()).filter(t => t && t.length < 160).slice(0, 15));
   after.forEach(t => console.log('after: ' + t));
 }
 await page.goto('https://voila.ca/products/search?q=cheez-it', { waitUntil: 'domcontentloaded', timeout: 60000 });
