@@ -54,3 +54,5 @@ input[type=search]:focus { border-color: var(--coral); }
 .setup ol { padding-left: 20px; margin: 4px 0; }
 .check { display: flex; gap: 8px; align-items: center; font-weight: 700; margin: 8px 0; }
 .foot { text-align: center; margin-top: 20px; }
+code { background: var(--soft); border-radius: 6px; padding: 1px 5px; font-size: 14px; }
+.setup p, .setup li { margin: 4px 0; }
