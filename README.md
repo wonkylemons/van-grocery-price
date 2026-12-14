@@ -15,7 +15,7 @@ Stores: Real Canadian Superstore, No Frills, Loblaws City Market, T&T, Walmart, 
 Everything is saved only in your phone's browser. No server, no logins, no personal data.
 
 ## Why not automatic?
-Step 0 tested automatic lookups from GitHub's cloud machines (see `step0/`):
+Early tests looked up prices automatically from GitHub's cloud machines:
 Loblaw sites (Superstore, No Frills, Loblaws) worked briefly, then returned "Access Denied";
 Save-On-Foods, Walmart and T&T block automated access; Costco's robots.txt disallows search;
 Voila (Safeway online) does not serve BC. We do not try to get around blocks, so prices are
@@ -24,4 +24,3 @@ read only from pages a person is viewing.
 ## Files
 - `docs/` – the GitHub Pages site (`index.html`, `app.js`, `style.css`)
 - `docs/grab.js` – source of the bookmark; `npm run build` makes `docs/bookmarklet.txt`
-- `step0/` – the feasibility tests (manual workflows only)
