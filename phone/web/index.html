@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#ffffff">
+<title>Grocery Compare</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Grocery Compare <span class="sub">Vancouver</span></h1>
+  <form id="f" class="card search">
+    <label for="q">What are you looking for?</label>
+    <div class="row">
+      <input id="q" type="search" placeholder="e.g. Cheez-It, oat milk, eggs" autocomplete="off" required>
+      <button class="btn primary" type="submit">Compare</button>
+    </div>
+  </form>
+  <section id="out"></section>
+  <section class="card" id="recentCard" hidden><h2>Recent searches</h2><div id="recent" class="chips"></div></section>
+  <p class="foot muted">Prices are fetched by your phone from each store's website and compared per 100 g.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

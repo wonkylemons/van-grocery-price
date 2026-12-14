@@ -1,0 +1,62 @@
+:root {
+  --coral: #ff6b5b; --ink: #2b2d33; --muted: #6b7079; --line: #eceef2; --bg: #ffffff; --soft: #f7f8fa;
+  --win: #ffcf33; --sale: #e8203a; --warn: #ff8a00; --ok: #19a34a;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; line-height: 1.4; }
+main { max-width: 560px; margin: 0 auto; padding: 16px 14px 48px; }
+h1 { color: var(--coral); font-weight: 900; font-size: 30px; margin: 6px 4px 14px; }
+h1 .sub { font-size: 16px; font-weight: 800; color: var(--muted); margin-left: 4px; }
+h2 { font-size: 19px; margin: 0 0 10px; font-weight: 800; }
+h3 { font-size: 16px; margin: 14px 0 4px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin: 0 0 14px; box-shadow: 0 2px 10px rgba(30, 40, 60, .06); }
+.muted { color: var(--muted); font-size: 14px; }
+.search label { font-weight: 800; display: block; margin-bottom: 8px; }
+.row { display: flex; gap: 8px; }
+input[type=search] { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; outline: none; }
+input[type=search]:focus { border-color: var(--coral); }
+.btn { font: inherit; font-weight: 800; border: 0; border-radius: 14px; padding: 12px 16px; cursor: pointer; }
+.btn.primary { background: var(--coral); color: #fff; }
+.btn.ghost { background: var(--soft); color: var(--ink); }
+.btn.small { padding: 8px 12px; font-size: 14px; border-radius: 12px; }
+.btn:active { transform: scale(.97); }
+.big { width: 100%; font-size: 18px; padding: 15px; margin-top: 10px; }
+.banner { border-width: 2px; }
+.banner.ok { border-color: var(--ok); }
+.banner.err { border-color: var(--sale); }
+.stores { display: grid; gap: 8px; }
+.storeRow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--soft); border-radius: 14px; }
+.storeRow .name { flex: 1; font-weight: 700; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; color: #fff; }
+.chip.dark { color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-weight: 700; background: var(--soft); border: 0; border-radius: 999px; padding: 8px 14px; }
+.status { font-size: 13px; font-weight: 700; }
+.status.got { color: var(--ok); }
+.status.old { color: var(--warn); }
+.best { border: 3px solid var(--win); background: #fffbea; }
+.best .price { font-size: 26px; font-weight: 900; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.item:first-of-type { border-top: 0; }
+.item .n { font-weight: 700; }
+.item .p { text-align: right; font-weight: 900; font-size: 18px; }
+.item .u { text-align: right; font-weight: 800; }
+.item .meta { color: var(--muted); font-size: 14px; }
+.item.win { background: #fffbea; border-radius: 12px; padding: 10px; margin: 0 -10px; border-top-color: transparent; }
+.sale { background: var(--sale); color: #fff; font-weight: 900; font-size: 12px; border-radius: 8px; padding: 2px 7px; margin-right: 6px; }
+.was { text-decoration: line-through; color: var(--muted); font-size: 13px; font-weight: 600; }
+.storeHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.warnline { color: var(--warn); font-weight: 800; font-size: 14px; margin: 4px 0; }
+.other summary { color: var(--muted); font-weight: 700; margin-top: 8px; }
+.setup summary { font-weight: 800; cursor: pointer; }
+.setup ol { padding-left: 20px; margin: 4px 0; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 700; margin: 8px 0; }
+.foot { text-align: center; margin-top: 20px; }
+code { background: var(--soft); border-radius: 6px; padding: 1px 5px; font-size: 14px; }
+.setup p, .setup li { margin: 4px 0; }
+.spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--coral); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.status.bad { color: var(--sale); }
+.status.off { color: var(--muted); }

@@ -1,26 +1,15 @@
 # Vancouver grocery price compare
 
-A free phone page that compares grocery prices across Vancouver stores per 100 g.
-Page: https://wonkylemons.github.io/van-grocery-price/
+Type an item on your Android phone; your phone fetches prices from Superstore, No Frills,
+Loblaws City Market, T&T, Walmart and Save-On-Foods and compares them per 100 g.
 
-## How it works
-1. Type an item on the page and tap **Compare**.
-2. The page opens each store's own search for that item, in your phone's browser.
-3. On each store page, tap the **grab** bookmark. It reads the prices already on
-   your screen and brings them back. The page then opens the next store.
-4. The page shows the best value per 100 g (🏆), the cheapest match per store,
-   sale prices, and how old each price is (⚠ after 3 hours).
+- Setup guide (open on your phone): https://wonkylemons.github.io/van-grocery-price/
+- Runs in Termux on the phone (`phone/grocery.py`, Python standard library only) and serves
+  the results page at http://localhost:8765. No server, no account, no personal data.
+- One request per store per search; results cached 15 minutes; a store that fails keeps its
+  last known prices, marked with their age.
 
-Stores: Real Canadian Superstore, No Frills, Loblaws City Market, T&T, Walmart, Save-On-Foods.
-Everything is saved only in your phone's browser. No server, no logins, no personal data.
+Why on the phone? The stores refuse requests from cloud computers (GitHub Actions was blocked),
+but answer normal requests from a home or mobile connection.
 
-## Why not automatic?
-Early tests looked up prices automatically from GitHub's cloud machines:
-Loblaw sites (Superstore, No Frills, Loblaws) worked briefly, then returned "Access Denied";
-Save-On-Foods, Walmart and T&T block automated access; Costco's robots.txt disallows search;
-Voila (Safeway online) does not serve BC. We do not try to get around blocks, so prices are
-read only from pages a person is viewing.
-
-## Files
-- `docs/` – the GitHub Pages site (`index.html`, `app.js`, `style.css`)
-- `docs/grab.js` – source of the bookmark; `npm run build` makes `docs/bookmarklet.txt`
+Commands in Termux: `grocery` (start), `grocery selftest` (check stores), `grocery-update` (update).
